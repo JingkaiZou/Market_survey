@@ -135,8 +135,16 @@ async def main():
             print(f"======================================")
             
             try:
-                await page.goto(url)
-                await page.wait_for_load_state("networkidle", timeout=15000)
+                try:
+                    # 使用 domcontentloaded 代替 networkidle，防止视频流导致永远加载不完
+                    await page.goto(url, wait_until="domcontentloaded", timeout=15000)
+                except Exception as nav_e:
+                    print(f"页面加载提示(可能被视频阻塞，继续执行): {nav_e}")
+                
+                # 稍微等待后立即向下滑动一点，跳出首图视频继续往下走
+                await asyncio.sleep(2)
+                await page.mouse.wheel(0, 800)
+                await asyncio.sleep(1)
 
                 comment_entry_found = False
                 possible_texts = ["查看全部评价", "累计评价", "全部评价", "评价"]
@@ -165,7 +173,7 @@ async def main():
         
         print(f"\n全部抓取结束，共采集到 {len(comments_data)} 条评论。正在保存到 CSV...")
         
-        csv_path = os.path.join(base_dir, "batch_comments_data.csv")
+        csv_path = os.path.join(base_dir, "batch_comments_data_v2.csv")
         if comments_data:
             with open(csv_path, "w", newline="", encoding="utf-8-sig") as f:
                 writer = csv.DictWriter(f, fieldnames=["item_name", "username", "date", "content", "sku"])
