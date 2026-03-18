@@ -5,7 +5,13 @@ from collections import Counter
 import re
 from wordcloud import WordCloud
 import matplotlib.pyplot as plt
+import matplotlib.font_manager as fm
 import os
+
+# 适配macOS环境下的中文字体
+# 设置全局字体为自带的中文字体：通常 'Arial Unicode MS' 或 'PingFang SC' 最为妥当
+plt.rcParams['font.sans-serif'] = ['Arial Unicode MS', 'PingFang HK', 'Heiti TC', 'sans-serif']
+plt.rcParams['axes.unicode_minus'] = False # 解决可能会出现的坐标轴负号显示不正常的问题
 
 # Set display options
 pd.set_option('display.max_columns', None)
@@ -49,11 +55,11 @@ def analyze_comments(file_path):
     # Classify sentiment
     def classify_sentiment(score):
         if score >= 0.6:
-            return 'Positive'
+            return '正面情绪'
         elif score <= 0.4:
-            return 'Negative'
+            return '负面情绪'
         else:
-            return 'Neutral'
+            return '中性情绪'
 
     df['sentiment_label'] = df['sentiment_score'].apply(classify_sentiment)
 
@@ -67,7 +73,7 @@ def analyze_comments(file_path):
     # Save sentiment pie chart
     plt.figure(figsize=(6, 6),dpi=600)
     plt.pie(sentiment_counts, labels=sentiment_counts.index, autopct='%1.1f%%', colors=['#66b3ff','#ff9999','#99ff99'])
-    plt.title('Sentiment Distribution of Comments')
+    plt.title('评论情感分布')
     plt.savefig('scraper/sentiment_distribution.png')
     print("Saved sentiment distribution plot to scraper/sentiment_distribution.png")
     plt.close()

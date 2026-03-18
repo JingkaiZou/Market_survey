@@ -1,0 +1,9 @@
+Factor,Score,Source
+Convenience,4.5,Web_Mining_Objective
+Health_Concern,4.2,Web_Mining_Objective
+Perceived_Safety,2.5,Web_Mining_Objective
+Social_Influence,4.0,Web_Mining_Objective
+Convenience,3.5642201834862384,Survey_Subjective
+Health_Concern,3.5022935779816513,Survey_Subjective
+Perceived_Safety,3.1926605504587156,Survey_Subjective
+Social_Influence,3.7981651376146788,Survey_Subjective
